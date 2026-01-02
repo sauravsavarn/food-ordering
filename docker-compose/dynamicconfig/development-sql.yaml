@@ -1,0 +1,231 @@
+# ------------------------------
+# GLOBAL TEMPORAL CONFIGURATION
+# ------------------------------
+# This file defines runtime-tunable configuration for Temporal.
+# It is hot-reloaded — no server restart required.
+#
+# Each setting supports optional constraints such as:
+#   namespace: default
+#   taskQueueName: my-queue
+#
+# Omitting constraints = applies globally.
+
+###########################################################################
+# ⚙ CORE PLATFORM SETTINGS
+###########################################################################
+
+# Max workflow ID length allowed
+limit.maxIDLength:
+  - value: 1000
+    constraints: {}
+
+# Maximum serialized blob size (history, memo, etc)
+limit.blobSize:
+  - value: 5242880 # 5MB
+    constraints: {}
+
+# Increase history cache size for **high throughput**
+# More cache = fewer DB reads but more memory
+history.cacheMaxSize:
+  - value: 65536
+    constraints: {}
+
+###########################################################################
+# 🏃 LONG-RUNNING WORKFLOW SUPPORT
+###########################################################################
+
+# Allow very long workflow run durations
+# (Workflow timeout still applies per workflow definition)
+history.maxAutoResetPoints:
+  - value: 100
+    constraints: {}
+
+# Maximum workflow history size before failover
+history.maxSize:
+  - value: 67108864 # 64MB
+    constraints: {}
+
+# Limit number of events to avoid DB bloat
+history.maxCount:
+  - value: 50000
+    constraints: {}
+
+###########################################################################
+# 🚀 HIGH-THROUGHPUT EXECUTION / WORKERS
+###########################################################################
+
+# Enable eager activity execution to reduce latency
+system.enableActivityEagerExecution:
+  - value: true
+    constraints: {}
+
+# Enable Build-ID based versioning (recommended)
+frontend.workerBuildIdVersioning:
+  - value: true
+    constraints: {}
+
+# Allow large polling concurrency
+frontend.rps:
+  - value: 10000
+    constraints: {}
+
+matching.numTaskqueueReadPartitions:
+  - value: 4
+    constraints: {}
+
+matching.numTaskqueueWritePartitions:
+  - value: 4
+    constraints: {}
+
+###########################################################################
+# 🔁 RETRY & FAILURE HANDLING
+###########################################################################
+
+# Maximum allowed retry interval
+limit.maxWorkflowRetryInterval:
+  - value: 86400 # 24 hours
+    constraints: {}
+
+# Maximum backoff for retries
+limit.maxActivityRetryInterval:
+  - value: 86400
+    constraints: {}
+
+# Prevent runaway retry storms
+frontend.maxNamespaceRPSPerInstance:
+  - value: 5000
+    constraints: {}
+
+###########################################################################
+# ⏱ TIMEOUT SAFETY DEFAULTS
+###########################################################################
+
+# Maximum schedule-to-start timeout
+limit.maxTaskQueueIdleTime:
+  - value: 86400
+    constraints: {}
+
+# Maximum workflow run timeout
+limit.maxWorkflowRunTimeout:
+  - value: 315360000 # 10 years
+    constraints: {}
+
+###########################################################################
+# 📉 RATE LIMITING (GLOBAL)
+###########################################################################
+
+# Global API rate limit
+system.globalRPS:
+  - value: 20000
+    constraints: {}
+
+# Per-namespace throttling
+frontend.namespaceRPS:
+  - value: 10000
+    constraints: {}
+
+# Per-workflow throttling
+frontend.perWorkflowExecutionRPS:
+  - value: 2000
+    constraints: {}
+
+###########################################################################
+# 🧵 TASK QUEUE SETTINGS
+###########################################################################
+
+# Max tasks returned per poll
+matching.maxTasksPerBatch:
+  - value: 1000
+    constraints: {}
+
+# Task queue scan rate
+matching.taskQueueScannerEnabled:
+  - value: true
+    constraints: {}
+
+###########################################################################
+# 🛟 HEARTBEATING & KEEPALIVE
+###########################################################################
+
+# Max heartbeat timeout
+limit.maxActivityHeartbeatTimeout:
+  - value: 86400
+    constraints: {}
+
+###########################################################################
+# 📁 ARCHIVAL / RETENTION
+###########################################################################
+
+# Default namespace retention days
+system.defaultWorkflowRetention:
+  - value: 7
+    constraints: {}
+
+###########################################################################
+# 🧪 DEBUG / DEVELOPMENT SETTINGS
+###########################################################################
+
+# Disable UI version enforcement
+frontend.enableClientVersionCheck:
+  - value: false
+    constraints: {}
+
+# Enable visibility sampling
+system.enableSearchAttributeCache:
+  - value: true
+    constraints: {}
+
+###########################################################################
+# 📊 VISIBILITY & SEARCH ATTRIBUTES
+###########################################################################
+# ⛔ DEV ONLY
+# Forces cache refresh on every read request instead of using the in-memory cache.
+# This ensures new Search Attributes are immediately visible without restarting services.
+# NOT recommended in production because it increases DB / ES load.
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true
+    constraints: {}
+
+###########################################################################
+# 🛑 SAFETY LIMITS
+###########################################################################
+
+# Prevent accidental overload
+history.persistenceMaxQPS:
+  - value: 10000
+    constraints: {}
+
+matching.persistenceMaxQPS:
+  - value: 8000
+    constraints: {}
+
+frontend.persistenceMaxQPS:
+  - value: 5000
+    constraints: {}
+
+###########################################################################
+# 📊 VISIBILITY (ES or SQL)
+###########################################################################
+
+# Increase visibility processing scaling
+history.visibilityTaskProcessorWorkerCount:
+  - value: 8
+    constraints: {}
+
+###########################################################################
+# 🧠 WORKFLOW CACHE / EXECUTOR
+###########################################################################
+
+# Maximum workflow cache size in memory
+history.shardUpdateMinInterval:
+  - value: 5
+    constraints: {}
+
+###########################################################################
+# 🧨 FAILURE HANDLING
+###########################################################################
+
+# Maximum allowed workflow task size
+limit.maxWorkflowTaskSize:
+  - value: 2097152 # 2MB
+    constraints: {}
